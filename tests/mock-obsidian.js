@@ -1,0 +1,19 @@
+(()=>{
+// Minimal test double for the public Obsidian APIs Atlas uses; not the real app.
+HTMLElement.prototype.empty=function(){this.replaceChildren();};
+class TFolder {constructor(path,parent=null){this.path=path;this.name=path.split('/').pop();this.parent=parent;this.children=[];if(parent)parent.children.push(this);}}
+class TFile {constructor(name,parent,mtime=1){this.basename=name;this.extension='md';this.parent=parent;this.path=(parent.path==='/'?'':parent.path+'/')+name+'.md';this.stat={mtime,ctime:mtime};parent.children.push(this);}}
+const root=new TFolder('/'), university=new TFolder('University',root), project=new TFolder('University/Projects',university);const first=new TFile('Robotics lecture',university,3), second=new TFile('Japanese notes',root,4), third=new TFile('Design draft',project,2);const all=[first,second,third];const folders=[root,university,project];const callbacks={};
+const vault={getRoot:()=>root,getMarkdownFiles:()=>all,getAbstractFileByPath:p=>[...folders,...all].find(f=>f.path===p)||null,cachedRead:async f=>'# '+f.basename+'\nSample text',on:(e,fn)=>(callbacks['vault:'+e]=fn),create:async(p)=>{const parts=p.split('/');const name=parts.pop().replace(/\.md$/,'');const folder=parts.length?folders.find(f=>f.path===parts.join('/')):root;const f=new TFile(name,folder);all.push(f);callbacks['vault:create']?.(f);return f;}};
+let factory,leaf;
+const workspace={getLeavesOfType:t=>leaf?.view?.getViewType()===t?[leaf]:[],getLeaf:()=>leaf,revealLeaf:async l=>{workspace.activeLeaf=l;},onLayoutReady:fn=>fn(),on:(e,fn)=>(callbacks[e]=fn),detachLeavesOfType:()=>{}};
+leaf={app:null,view:{getViewType:()=> 'empty'},async setViewState(){this.view=factory(this);await this.view.onOpen();},async openFile(f){await this.view.onClose?.();this.view={getViewType:()=> 'markdown'};callbacks['file-open']?.(f);}};workspace.activeLeaf=leaf;
+const app={vault,workspace,fileManager:{async renameFile(f,p){const old=f.path;f.path=p;f.basename=p.split('/').pop().replace(/\.md$/,'');callbacks['vault:rename']?.(f,old);}}};leaf.app=app;
+class Plugin{constructor(){this.app=app;}async loadData(){return {favorites:[first.path],recent:[second.path]};}async saveData(s){window.saved=s;}registerView(t,fn){factory=fn;}registerEvent(){}addCommand(){}addRibbonIcon(){}addSettingTab(){}}
+class ItemView{constructor(l){this.leaf=l;this.app=l.app;this.contentEl=document.querySelector('.view-content');}}
+class Modal{constructor(app){this.app=app;this.contentEl=document.createElement('div');this.contentEl.className='mock-modal';}open(){document.body.append(this.contentEl);this.onOpen();}close(){this.onClose?.();this.contentEl.remove();}}
+class PluginSettingTab{}
+class Setting{constructor(c){this.el=document.createElement('label');c.append(this.el);}setName(n){this.el.textContent=n;return this;}setDesc(){return this;}component(tag,fn,configure){const el=document.createElement(tag);this.el.append(el);const o={setValue(v){if(el.type==='checkbox')el.checked=v;else el.value=v;return o;},onChange(cb){el.addEventListener('change',()=>cb(el.type==='checkbox'?el.checked:el.type==='range'?Number(el.value):el.value));return o;},addOption(v,l){el.add(new Option(l,v));return o;},setLimits(min,max,step){Object.assign(el,{min,max,step});return o;},setDynamicTooltip(){return o;},setButtonText(t){el.textContent=t;return o;},onClick(cb){el.onclick=cb;return o;}};configure?.(el);fn(o);return this;}addDropdown(f){return this.component('select',f);}addToggle(f){return this.component('input',f,e=>e.type='checkbox');}addText(f){return this.component('input',f);}addSlider(f){return this.component('input',f,e=>e.type='range');}addButton(f){return this.component('button',f);}}
+class Notice{constructor(s){console.log('NOTICE',s);}}
+const Platform={isMobile:true};const setIcon=(e,n)=>{e.textContent='◦';};window.require=()=>({Plugin,ItemView,PluginSettingTab,Setting,Modal,Notice,TFolder,TFile,Platform,setIcon});window.module={exports:{}};
+})();
