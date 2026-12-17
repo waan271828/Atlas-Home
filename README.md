@@ -1,15 +1,24 @@
-# Atlas Home 0.2.0
+# Atlas Home 0.3.0
 
 A mobile-first visual home screen and note browser for Obsidian. It uses a custom workspace view, not a special Markdown dashboard. No external services, network requests or additional plugins are required.
 
 ## Install or update
 
-1. Extract the install ZIP. Copy `atlas-home` into the vault's `.obsidian/plugins/` directory (or your custom vault config directory).
-2. Updating from 0.1.0? Disable Atlas Home, replace only `main.js`, `styles.css` and `manifest.json` inside the existing `atlas-home` folder, and keep `data.json` to preserve your settings, favorites and recents.
+1. Extract the install ZIP (or create an `atlas-home` folder and place `main.js`, `styles.css` and `manifest.json` inside). Copy `atlas-home` into the vault's `.obsidian/plugins/` directory (or your custom vault config directory).
+2. Updating from 0.1.0 or 0.2.0? Disable Atlas Home, replace only `main.js`, `styles.css` and `manifest.json` inside the existing `atlas-home` folder, and keep `data.json` to preserve your settings, favorites and recents.
 3. Restart Obsidian and enable Atlas Home under Settings → Community plugins.
 4. Open Atlas Home automatically or run `Atlas Home: Open home` from the Command Palette.
 
-## What's new in 0.2.0
+## What's new in 0.3.0
+
+- Folder three-dot menu: open, rename, move, create subfolder, pin, choose icon/color, and move to trash. Long-press/context menu is also supported where the host delivers a context-menu event.
+- Create folders directly from the file browser. Note actions also include move to trash.
+- Trash actions require confirmation and use the vault's hidden `.trash` folder rather than permanent deletion. The entire contents of a folder move with it.
+- Atlas pages and nested folders now use Obsidian workspace view states with native history enabled. Back/Forward should restore earlier destinations, including Home; a header Back button provides direct fallback. Native Android gesture handling depends on the installed Obsidian version and needs verification on an actual device.
+- Short directional page transitions, button feedback, current page headings, adjustable home section order, and switches for animations, note counts and quick creation. System reduced-motion preference is respected.
+- Command Palette: Atlas Home: Search notes.
+
+## Changes in 0.2.0
 
 - Mobile navigation now stays at the top instead of underneath Obsidian's native floating toolbar. The scroll area reserves extra bottom clearance (adjustable in settings); native controls remain intact. Desktop navigation can be top or bottom.
 - All Notes page; title/path search supports multiple words; note lists load in batches of 80.
@@ -23,11 +32,11 @@ A mobile-first visual home screen and note browser for Obsidian. It uses a custo
 
 ## Privacy and data
 
-All data remains local to the vault. Atlas stores configuration and file paths in its plugin data.json. It reads note previews locally; it creates Markdown files when requested and renames notes only when explicitly requested. It does not delete notes or send them to external services.
+All data remains local to the vault. Atlas stores configuration and file paths in its plugin data.json. It reads note previews locally; it creates Markdown files when requested and renames notes only when explicitly requested. It moves notes or folders only on request and moves them to vault trash only after explicit confirmation. It never permanently deletes items or sends them to external services.
 
 ## Verification and known limitations
 
-JavaScript syntax and the install archive were checked. Browser smoke tests with a mocked Obsidian API passed at 360×800 and 800×1000, including native-toolbar separation, search, folder pinning, settings, renaming, favorite migration and return navigation. Actual Android/iOS/desktop Obsidian runtime testing is still required. The native Obsidian toolbar and editor remain intact; search matches titles/paths, not full note contents. Themes and other plugins may require different bottom clearance. This version is a manual-install release, not listed in the official community plugin directory.
+JavaScript syntax and archive integrity are checked. The dependency-free simulated API test (`node tests/navigation.test.js`) verifies history, rename/move/create, cancellation/confirmation of trash, and root-folder protection. The updated Playwright browser suite is included, but could not run in the 0.3.0 build environment because Chromium was unavailable. Actual Obsidian Android/iOS/desktop testing remains necessary, in particular physical Back gesture handling. Native Obsidian controls and editor remain intact; search matches titles/paths, not full note contents. Manual installation only; not listed in the official community plugin directory.
 
 ## Uninstall
 
