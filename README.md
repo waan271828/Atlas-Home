@@ -1,13 +1,23 @@
-# Atlas Home 0.3.0
+# Atlas Home 0.4.0
 
-A mobile-first visual home screen and note browser for Obsidian. It uses a custom workspace view, not a special Markdown dashboard. No external services, network requests or additional plugins are required.
+A mobile-first visual home screen and file browser for Obsidian. It uses a custom workspace view, not a special Markdown dashboard. No external services, network requests or additional plugins are required.
 
 ## Install or update
+
+**BRAT:** Add `waan271828/Atlas-Home` using BRAT or update the existing installation. GitHub releases include the three required plugin files.
 
 1. Extract the install ZIP (or create an `atlas-home` folder and place `main.js`, `styles.css` and `manifest.json` inside). Copy `atlas-home` into the vault's `.obsidian/plugins/` directory (or your custom vault config directory).
 2. Updating from 0.1.0 or 0.2.0? Disable Atlas Home, replace only `main.js`, `styles.css` and `manifest.json` inside the existing `atlas-home` folder, and keep `data.json` to preserve your settings, favorites and recents.
 3. Restart Obsidian and enable Atlas Home under Settings → Community plugins.
 4. Open Atlas Home automatically or run `Atlas Home: Open home` from the Command Palette.
+
+## What's new in 0.4.0
+
+- The homepage, folders, search, recents and favorites now include every file indexed by Obsidian, not only Markdown. Non-note files show their extension and a type-specific icon. Hidden vault configuration and trash are excluded.
+- The All files homepage section can be hidden in settings. Files are loaded in batches of 80.
+- New file menu: Markdown, Canvas, plain text, CSV, JSON, custom text extensions, folders and device file imports. Import copies files into the selected folder without overwriting existing files. Native file viewing/editing depends on the installed Obsidian version and compatible plugins.
+- Settings → File management → Confirm file deletion can be turned off for files. Folders still require confirmation. All deletions continue to use recoverable vault trash.
+- File actions preserve extensions when renaming and support long-press where the host provides a context menu.
 
 ## What's new in 0.3.0
 
@@ -32,11 +42,11 @@ A mobile-first visual home screen and note browser for Obsidian. It uses a custo
 
 ## Privacy and data
 
-All data remains local to the vault. Atlas stores configuration and file paths in its plugin data.json. It reads note previews locally; it creates Markdown files when requested and renames notes only when explicitly requested. It moves notes or folders only on request and moves them to vault trash only after explicit confirmation. It never permanently deletes items or sends them to external services.
+All data remains local to the vault. Atlas stores configuration and file paths in its plugin data.json. It reads note previews locally; it creates or imports files when requested and renames files only when explicitly requested. It moves files or folders only on request to vault trash, with optional confirmation for files and mandatory confirmation for folders. It never permanently deletes items or sends them to external services.
 
 ## Verification and known limitations
 
-JavaScript syntax and archive integrity are checked. The dependency-free simulated API test (`node tests/navigation.test.js`) verifies history, rename/move/create, cancellation/confirmation of trash, and root-folder protection. The updated Playwright browser suite is included, but could not run in the 0.3.0 build environment because Chromium was unavailable. Actual Obsidian Android/iOS/desktop testing remains necessary, in particular physical Back gesture handling. Native Obsidian controls and editor remain intact; search matches titles/paths, not full note contents. Manual installation only; not listed in the official community plugin directory.
+JavaScript syntax and archive integrity are checked. The dependency-free simulated API test (`node tests/navigation.test.js`) verifies history, rename/move/create, cancellation/confirmation of trash, and root-folder protection. The Playwright browser suite is included. The real Android file picker and gesture behavior require physical device testing. Actual Obsidian Android/iOS/desktop testing remains necessary, in particular physical Back gesture handling. Native Obsidian controls and editor remain intact; search matches titles/paths, not full note contents. BRAT and manual installation supported; not listed in the official community plugin directory.
 
 ## Uninstall
 

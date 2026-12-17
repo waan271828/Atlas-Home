@@ -27,6 +27,7 @@ jobs:
           version="$(node -p "require('./manifest.json').version")"
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           node --check main.js
+          node tests/navigation.test.js
           test -s styles.css
           if gh release view "$version" >/dev/null 2>&1; then
             echo "Release $version already exists; leaving it unchanged."

@@ -1,9 +1,9 @@
 {
   "id": "atlas-home",
   "name": "Atlas Home",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "minAppVersion": "1.5.0",
-  "description": "A mobile-first home screen, visual folder browser and quick note navigation.",
+  "description": "A mobile-first home screen, visual folder browser and quick file navigation.",
   "author": "Atlas Home contributors",
   "isDesktopOnly": false
 }
